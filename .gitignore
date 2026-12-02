@@ -1,2 +1,6 @@
 # OS files
 .DS_Store
+
+# Build
+node_modules
+index.dev.js

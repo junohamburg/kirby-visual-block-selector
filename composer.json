@@ -3,7 +3,7 @@
   "description": "Kirby Visual Block Selector",
   "license": "MIT",
   "type": "kirby-plugin",
-  "version": "3.0.3",
+  "version": "4.0.0",
   "authors": [
     {
       "name": "JUNO",
@@ -11,11 +11,12 @@
     }
   ],
   "require": {
+    "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
     "getkirby/composer-installer": "^1.2"
   },
   "extra": {
     "kirby": {
-      "compatible": "^5.0"
+      "compatible": "^6.0"
     }
   }
 }

@@ -1,10 +1,11 @@
 <template>
   <k-dialog
     :cancel-button="false"
-    :size="showVisualBlockSelector ? 'visual' : 'medium'"
+    :class="['k-block-selector', $attrs.class]"
+    :size="showVisualBlockSelector ? 'visual' : size"
+    :style="$attrs.style"
     :submit-button="false"
     :visible="true"
-    class="k-block-selector"
     @cancel="$emit('cancel')"
     @submit="$emit('submit', value)"
   >
@@ -26,7 +27,7 @@
           :disabled="disabledFieldsets.includes(fieldset.type)"
           :aria-disabled="disabledFieldsets.includes(fieldset.type)"
           @click="$emit('submit', fieldset.type)"
-          @focus.native="$emit('input', fieldset.type)"
+          @focus="$emit('input', fieldset.type)"
         >
           <span class="k-block-selector-button-preview">
             <img
@@ -49,16 +50,14 @@
           :text="fieldset.name"
           size="lg"
           @click="$emit('submit', fieldset.type)"
-          @focus.native="$emit('input', fieldset.type)"
+          @focus="$emit('input', fieldset.type)"
         />
       </k-navigate>
     </details>
-    <!-- eslint-disable vue/no-v-html -->
     <p
+      v-safe-html="$th('field.blocks.fieldsets.paste', { shortcut })"
       class="k-clipboard-hint"
-      v-html="$t('field.blocks.fieldsets.paste', { shortcut })"
     />
-    <!-- eslint-enable -->
   </k-dialog>
 </template>
 
@@ -117,10 +116,10 @@ export default {
 }
 
 /* Disabled button */
-.k-block-selector-button:where([aria-disabled]) {
+.k-block-selector-button:where([aria-disabled='true']) {
   cursor: not-allowed;
 }
-.k-block-selector-button:where([aria-disabled]) > * {
+.k-block-selector-button:where([aria-disabled='true']) > * {
   opacity: var(--opacity-disabled);
 }
 
